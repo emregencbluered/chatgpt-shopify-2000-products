@@ -270,7 +270,7 @@ app.get('/api/search', async (req, res) => {
     let hasMore = true;
     
     // Fetch up to 3 pages (750 products) to search through
-    while (hasMore && page <= 3) {
+    while (hasMore && page <= 8) {
       try {
         const data = await fetchPublicData(`/products.json?limit=${limit}&page=${page}`);
         if (data.products && data.products.length > 0) {
