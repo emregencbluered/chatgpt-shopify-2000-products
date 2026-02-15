@@ -21,6 +21,9 @@ async function fetchPublicData(endpoint) {
   }
 }
 
+// Serve OpenAPI schema
+app.get('/openapi.json', (req, res) => {
+
 // Health check
 app.get('/', (req, res) => {
   res.json({
