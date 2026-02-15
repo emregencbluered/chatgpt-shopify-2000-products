@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://your-deployment.vercel.app"
+      "url": "https://chatgpt-shopify-2000-products.vercel.app"
     }
   ],
   "paths": {
