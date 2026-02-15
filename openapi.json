@@ -1,0 +1,126 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Taste The Planets",
+    "description": "Browse premium European chocolates, candies, and pastries",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://your-deployment.vercel.app"
+    }
+  ],
+  "paths": {
+    "/api/products": {
+      "get": {
+        "operationId": "getProducts",
+        "summary": "Browse all products",
+        "description": "Get a list of available products from the store",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {"type": "integer", "default": 50}
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {"type": "integer", "default": 1}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of products"
+          }
+        }
+      }
+    },
+    "/api/search": {
+      "get": {
+        "operationId": "searchProducts",
+        "summary": "Search for products",
+        "description": "Search products by keyword (chocolate, Swiss, candy, etc.)",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search query",
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search results"
+          }
+        }
+      }
+    },
+    "/api/product/handle/{handle}": {
+      "get": {
+        "operationId": "getProductByHandle",
+        "summary": "Get product details",
+        "description": "Get detailed information about a specific product by its handle (URL-friendly name)",
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "path",
+            "required": true,
+            "description": "Product handle (e.g., 'swiss-chocolate-bar')",
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product details"
+          }
+        }
+      }
+    },
+    "/api/collections": {
+      "get": {
+        "operationId": "getCollections",
+        "summary": "Get product collections",
+        "description": "Get all product collections/categories",
+        "responses": {
+          "200": {
+            "description": "List of collections"
+          }
+        }
+      }
+    },
+    "/api/collection/{handle}": {
+      "get": {
+        "operationId": "getCollectionProducts",
+        "summary": "Get products in a collection",
+        "description": "Get all products in a specific collection",
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "path",
+            "required": true,
+            "description": "Collection handle",
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Products in collection"
+          }
+        }
+      }
+    },
+    "/api/recommendations": {
+      "get": {
+        "operationId": "getRecommendations",
+        "summary": "Get product recommendations",
+        "description": "Get recommended or popular products",
+        "responses": {
+          "200": {
+            "description": "Recommended products"
+          }
+        }
+      }
+    }
+  }
+}
