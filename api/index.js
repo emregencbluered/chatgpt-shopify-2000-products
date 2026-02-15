@@ -23,6 +23,128 @@ async function fetchPublicData(endpoint) {
 
 // Serve OpenAPI schema
 app.get('/openapi.json', (req, res) => {
+  const schema = {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "Taste The Planets",
+      "description": "Browse premium international snacks, chocolates, candies, and gourmet foods from around the world",
+      "version": "1.0.0"
+    },
+    "servers": [
+      {
+        "url": "https://chatgpt-shopify-2000-products.vercel.app"
+      }
+    ],
+    "paths": {
+      "/api/products": {
+        "get": {
+          "operationId": "getProducts",
+          "summary": "Get all products",
+          "description": "Fetches ALL products from the store (may take 10-20 seconds for 2000+ products)",
+          "responses": {
+            "200": {
+              "description": "List of all products"
+            }
+          }
+        }
+      },
+      "/api/search": {
+        "get": {
+          "operationId": "searchProducts",
+          "summary": "Search for products",
+          "description": "Search products by keyword (chocolate, Swiss, candy, coffee, etc.)",
+          "parameters": [
+            {
+              "name": "q",
+              "in": "query",
+              "required": true,
+              "description": "Search query",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Search results"
+            }
+          }
+        }
+      },
+      "/api/product/handle/{handle}": {
+        "get": {
+          "operationId": "getProductByHandle",
+          "summary": "Get product details",
+          "description": "Get detailed information about a specific product",
+          "parameters": [
+            {
+              "name": "handle",
+              "in": "path",
+              "required": true,
+              "description": "Product handle (URL-friendly name)",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Product details"
+            }
+          }
+        }
+      },
+      "/api/collections": {
+        "get": {
+          "operationId": "getCollections",
+          "summary": "Get product collections",
+          "description": "Get all product collections/categories",
+          "responses": {
+            "200": {
+              "description": "List of collections"
+            }
+          }
+        }
+      },
+      "/api/collection/{handle}": {
+        "get": {
+          "operationId": "getCollectionProducts",
+          "summary": "Get products in a collection",
+          "description": "Get all products in a specific collection",
+          "parameters": [
+            {
+              "name": "handle",
+              "in": "path",
+              "required": true,
+              "description": "Collection handle",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Products in collection"
+            }
+          }
+        }
+      },
+      "/api/recommendations": {
+        "get": {
+          "operationId": "getRecommendations",
+          "summary": "Get product recommendations",
+          "description": "Get recommended or popular products",
+          "responses": {
+            "200": {
+              "description": "Recommended products"
+            }
+          }
+        }
+      }
+    }
+  };
+  res.json(schema);
+});
 
 // Health check
 app.get('/', (req, res) => {
@@ -33,6 +155,7 @@ app.get('/', (req, res) => {
     store: STORE_URL,
     total_products: '2000+',
     important: '/api/products fetches ALL products and may take 10-20 seconds. Use /api/search for faster results.',
+    openapi_schema: '/openapi.json - Import this URL in ChatGPT Actions',
     endpoints: {
       products: '/api/products - Get ALL products (slow but complete)',
       search: '/api/search?q=chocolate - Search products (fast)',
